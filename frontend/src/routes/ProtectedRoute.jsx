@@ -6,7 +6,10 @@ const ProtectedRoute = ({
 }) => {
     if (!user) {
         return (
-            <Navigate to="/login" />
+            <Navigate
+                to="/login"
+                replace
+            />
         );
     }
 
