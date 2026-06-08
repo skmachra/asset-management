@@ -39,7 +39,7 @@ const ManageAssets = () => {
 
             alert(
                 error.response?.data?.message ||
-                    "Failed to delete asset"
+                "Failed to delete asset"
             );
         }
     };
@@ -103,6 +103,7 @@ const ManageAssets = () => {
                                 <th className="p-3 text-left">
                                     Actions
                                 </th>
+                                <th>QR</th>
                             </tr>
                         </thead>
 
@@ -152,15 +153,14 @@ const ManageAssets = () => {
 
                                     <td className="p-3">
                                         <span
-                                            className={`px-2 py-1 rounded text-sm ${
-                                                asset.status ===
+                                            className={`px-2 py-1 rounded text-sm ${asset.status ===
                                                 "available"
-                                                    ? "bg-green-100"
-                                                    : asset.status ===
-                                                      "maintenance"
+                                                ? "bg-green-100"
+                                                : asset.status ===
+                                                    "maintenance"
                                                     ? "bg-yellow-100"
                                                     : "bg-red-100"
-                                            }`}
+                                                }`}
                                         >
                                             {
                                                 asset.status
@@ -188,6 +188,23 @@ const ManageAssets = () => {
                                                 Delete
                                             </button>
                                         </div>
+                                    </td>
+                                    <td>
+                                        {asset.qrCode && (
+                                            <div className="flex items-center gap-2">
+                                                <img
+                                                    src={asset.qrCode}
+                                                    alt="QR"
+                                                    className="w-20"
+                                                />
+                                                <a
+                                                    href={asset.qrCode}
+                                                    download={`${asset.name}.png`}
+                                                    className="bg-green-600 text-white px-2 py-1 rounded"
+                                                >
+                                                    QR
+                                                </a></div>
+                                        )}
                                     </td>
                                 </tr>
                             ))}

@@ -7,6 +7,8 @@ import { AuthContext } from "./context/AuthContext";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AdminRoute from "./routes/AdminRoute";
 
+import Home from "./pages/Home";
+
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 
@@ -21,6 +23,9 @@ import ManageAssets from "./pages/admin/ManageAssets";
 import AddAsset from "./pages/admin/AddAsset";
 import EditAsset from "./pages/admin/EditAsset";
 import BookingRequests from "./pages/admin/BookingRequests";
+import Allocations from "./pages/admin/Allocations";
+import QRScanner from "./pages/admin/QRScanner";
+import ScannedAsset from "./pages/admin/ScannedAsset";
 
 function App() {
     const { user, loading } = useContext(AuthContext);
@@ -50,9 +55,7 @@ function App() {
                 <Route
                     path="/"
                     element={
-                        <ProtectedRoute user={user}>
-                            <Dashboard />
-                        </ProtectedRoute>
+                        <Home />
                     }
                 />
 
@@ -134,6 +137,31 @@ function App() {
                     element={
                         <AdminRoute user={user}>
                             <EditAsset />
+                        </AdminRoute>
+                    }
+                />
+                <Route
+                    path="/admin/allocations"
+                    element={
+                        <AdminRoute user={user}>
+                            <Allocations />
+                        </AdminRoute>
+                    }
+                />
+                <Route
+                    path="/admin/scan"
+                    element={
+                        <AdminRoute user={user}>
+                            <QRScanner />
+                        </AdminRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/assets/scan/:id"
+                    element={
+                        <AdminRoute user={user}>
+                            <ScannedAsset />
                         </AdminRoute>
                     }
                 />
