@@ -60,10 +60,10 @@ const AssetDetails = () => {
                                 <img
                                     src={`http://localhost:5000${asset.image}`}
                                     alt={asset.name}
-                                    className="h-full w-full object-cover min-h-[450px]"
+                                    className="h-full w-full object-cover min-h-112.5"
                                 />
                             ) : (
-                                <div className="h-[450px] bg-slate-200 flex items-center justify-center">
+                                <div className="h-112.5 bg-slate-200 flex items-center justify-center">
                                     No Image
                                 </div>
                             )}
