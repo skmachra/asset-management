@@ -20,6 +20,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import ManageAssets from "./pages/admin/ManageAssets";
 import AddAsset from "./pages/admin/AddAsset";
 import EditAsset from "./pages/admin/EditAsset";
+import BookingRequests from "./pages/admin/BookingRequests";
 
 function App() {
     const { user, loading } = useContext(AuthContext);
@@ -102,6 +103,14 @@ function App() {
                     }
                 />
 
+                <Route
+                    path="/admin/bookings"
+                    element={
+                        <AdminRoute user={user}>
+                            <BookingRequests />
+                        </AdminRoute>
+                    }
+                />
                 <Route
                     path="/admin/assets"
                     element={

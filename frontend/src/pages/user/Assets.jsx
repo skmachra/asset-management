@@ -2,6 +2,7 @@ import {
     useEffect,
     useState,
 } from "react";
+import { Link } from "react-router-dom";
 
 import api from "../../api/axios";
 
@@ -67,22 +68,26 @@ const Assets = () => {
             </select>
 
             {assets.map((a) => (
-                <div key={a._id}>
-                    <h3>{a.name}</h3>
+                <Link
+                    key={a._id}
+                    to={`/assets/${a._id}`}
+                >
+                    <div key={a._id}>
+                        <h3>{a.name}</h3>
 
-                    <p>
-                        {
-                            a.category
-                        }
-                    </p>
+                        <p>
+                            {
+                                a.category
+                            }
+                        </p>
 
-                    <p>
-                        Available:
-                        {
-                            a.availableQuantity
-                        }
-                    </p>
-                </div>
+                        <p>
+                            Available:
+                            {
+                                a.availableQuantity
+                            }
+                        </p>
+                    </div></Link>
             ))}
         </div>
     );
