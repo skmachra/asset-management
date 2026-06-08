@@ -41,6 +41,10 @@ const assetSchema = new mongoose.Schema(
             type: String,
             default: "",
         },
+        qrCode: {
+            type: String,
+            default: "",
+        },
     },
     {
         timestamps: true,

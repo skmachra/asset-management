@@ -34,6 +34,14 @@ const bookingSchema = new mongoose.Schema(
             required: true,
         },
 
+        issueDate: {
+            type: Date,
+        },
+
+        returnDate: {
+            type: Date,
+        },
+
         status: {
             type: String,
             enum: [

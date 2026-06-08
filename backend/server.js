@@ -4,12 +4,15 @@ const dotenv = require("dotenv");
 
 const connectDB = require("./config/db");
 const path = require("path");
-
+const markOverdue = require("./cron/overdueCron");
 dotenv.config();
 
 connectDB();
 
 const app = express();
+
+// Start the overdue booking cron job
+markOverdue();
 
 app.use(cors());
 
