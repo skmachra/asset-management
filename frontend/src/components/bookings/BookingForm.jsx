@@ -1,127 +1,148 @@
 import { useState } from "react";
+
 import api from "../../api/axios";
 
-const BookingForm = ({
-    assetId,
-    availableQuantity,
-}) => {
-    const [quantity, setQuantity] =
-        useState(1);
+const BookingForm = ({ assetId, assetName, availableQuantity }) => {
+    const [quantity, setQuantity] = useState(1);
 
-    const [purpose, setPurpose] =
-        useState("");
+    const [purpose, setPurpose] = useState("");
 
-    const [startDate, setStartDate] =
-        useState("");
+    const [startDate, setStartDate] = useState("");
 
-    const [endDate, setEndDate] =
-        useState("");
+    const [endDate, setEndDate] = useState("");
 
-    const [loading, setLoading] =
-        useState(false);
+    const [loading, setLoading] = useState(false);
 
-    const submitHandler =
-        async (e) => {
-            e.preventDefault();
+    const [message, setMessage] = useState("");
 
-            try {
-                setLoading(true);
+    const [error, setError] = useState("");
 
-                await api.post(
-                    "/bookings",
-                    {
-                        asset:
-                            assetId,
-                        quantity,
-                        purpose,
-                        startDate,
-                        endDate,
-                    }
-                );
+    const submitHandler = async (e) => {
+        e.preventDefault();
 
-                alert(
-                    "Booking request submitted"
-                );
+        try {
+            setLoading(true);
 
-                setQuantity(1);
-                setPurpose("");
-                setStartDate("");
-                setEndDate("");
-            } catch (error) {
-                alert(
-                    error.response
-                        ?.data
-                        ?.message
-                );
-            } finally {
-                setLoading(false);
-            }
-        };
+            setError("");
+
+            setMessage("");
+
+            await api.post("/bookings", {
+                asset: assetId,
+                quantity,
+                purpose,
+                startDate,
+                endDate,
+            });
+
+            setMessage("Booking request submitted successfully.");
+
+            setQuantity(1);
+
+            setPurpose("");
+
+            setStartDate("");
+
+            setEndDate("");
+        } catch (err) {
+            setError(err.response?.data?.message || "Failed to submit booking.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
-        <form
-            onSubmit={
-                submitHandler
-            }
-            className="space-y-4"
-        >
-            <input
-                type="number"
-                min="1"
-                max={
-                    availableQuantity
-                }
-                value={quantity}
-                onChange={(e) =>
-                    setQuantity(
-                        e.target.value
-                    )
-                }
-                className="w-full border p-3 rounded"
-            />
+        <div className="bg-white rounded-3xl shadow-lg p-8">
+            <div className="mb-8">
+                <h2 className="text-3xl font-bold">Request Resource</h2>
 
-            <textarea
-                placeholder="Purpose"
-                value={purpose}
-                onChange={(e) =>
-                    setPurpose(
-                        e.target.value
-                    )
-                }
-                className="w-full border p-3 rounded"
-                required
-            />
+                <p className="text-slate-500 mt-2">
+                    Submit a booking request for
+                    {` ${assetName}`}
+                </p>
+            </div>
 
-            <input
-                type="date"
-                value={startDate}
-                onChange={(e) =>
-                    setStartDate(
-                        e.target.value
-                    )
-                }
-                className="w-full border p-3 rounded"
-                required
-            />
+            {message && (
+                <div className="mb-6 bg-green-100 text-green-700 px-4 py-3 rounded-xl">
+                    {message}
+                </div>
+            )}
 
-            <input
-                type="date"
-                value={endDate}
-                onChange={(e) =>
-                    setEndDate(
-                        e.target.value
-                    )
-                }
-                className="w-full border p-3 rounded"
-                required
-            />
+            {error && (
+                <div className="mb-6 bg-red-100 text-red-700 px-4 py-3 rounded-xl">
+                    {error}
+                </div>
+            )}
 
-            <button className="bg-black text-white px-6 py-3 rounded">
-                {loading
-                    ? "Submitting..."
-                    : "Request Asset"}
-            </button>
-        </form>
+            <form onSubmit={submitHandler} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label className="block mb-2 font-medium">Quantity</label>
+
+                        <input
+                            type="number"
+                            min="1"
+                            max={availableQuantity}
+                            value={quantity}
+                            onChange={(e) => setQuantity(e.target.value)}
+                            className="w-full border border-slate-300 rounded-xl px-4 py-3"
+                            required
+                        />
+
+                        <p className="text-sm text-slate-500 mt-2">
+                            Available: {availableQuantity}
+                        </p>
+                    </div>
+
+                    <div>
+                        <label className="block mb-2 font-medium">Purpose</label>
+
+                        <input
+                            type="text"
+                            value={purpose}
+                            onChange={(e) => setPurpose(e.target.value)}
+                            placeholder="Event, Photography, Workshop..."
+                            className="w-full border border-slate-300 rounded-xl px-4 py-3"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label className="block mb-2 font-medium">Start Date</label>
+
+                        <input
+                            type="date"
+                            value={startDate}
+                            onChange={(e) => setStartDate(e.target.value)}
+                            className="w-full border border-slate-300 rounded-xl px-4 py-3"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block mb-2 font-medium">End Date</label>
+
+                        <input
+                            type="date"
+                            value={endDate}
+                            onChange={(e) => setEndDate(e.target.value)}
+                            className="w-full border border-slate-300 rounded-xl px-4 py-3"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full cursor-pointer bg-slate-900 text-white py-4 rounded-xl text-lg font-medium hover:bg-slate-800 transition"
+                >
+                    {loading ? "Submitting Request..." : "Submit Booking Request"}
+                </button>
+            </form>
+        </div>
     );
 };
 

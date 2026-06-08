@@ -13,27 +13,6 @@ const Home = () => {
 
     return (
         <div className="min-h-screen bg-slate-50">
-            {/* Navbar */}
-
-            <nav className="bg-white border-b">
-                <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                    <h1 className="text-2xl font-bold">AssetFlow</h1>
-
-                    <div className="flex gap-3">
-                        <Link to="/login" className="px-4 py-2 border rounded-lg">
-                            Login
-                        </Link>
-
-                        <Link
-                            to="/register"
-                            className="px-4 py-2 bg-slate-900 text-white rounded-lg"
-                        >
-                            Register
-                        </Link>
-                    </div>
-                </div>
-            </nav>
-
             {/* Hero */}
 
             <section className="max-w-7xl mx-auto px-6 py-24">

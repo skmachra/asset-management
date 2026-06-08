@@ -93,10 +93,10 @@ const ScannedAsset = () => {
                                 <img
                                     src={`http://localhost:5000${asset.image}`}
                                     alt={asset.name}
-                                    className="w-full h-[400px] object-cover rounded-2xl"
+                                    className="w-full h-100 object-cover rounded-2xl"
                                 />
                             ) : (
-                                <div className="h-[400px] bg-slate-200 rounded-2xl flex items-center justify-center text-slate-500">
+                                <div className="h-100 bg-slate-200 rounded-2xl flex items-center justify-center text-slate-500">
                                     No Image Available
                                 </div>
                             )}
