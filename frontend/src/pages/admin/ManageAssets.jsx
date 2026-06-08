@@ -1,14 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../api/axios";
 
 const ManageAssets = () => {
     const [assets, setAssets] = useState([]);
+
     const [loading, setLoading] = useState(true);
+
+    const [search, setSearch] = useState("");
+
+    const [category, setCategory] = useState("");
+
+    const [selectedQR, setSelectedQR] = useState(null);
+
+    useEffect(() => {
+        fetchAssets();
+    }, []);
 
     const fetchAssets = async () => {
         try {
             const { data } = await api.get("/assets");
+
             setAssets(data);
         } catch (error) {
             console.log(error);
@@ -17,201 +29,255 @@ const ManageAssets = () => {
         }
     };
 
-    useEffect(() => {
-        fetchAssets();
-    }, []);
-
     const deleteAsset = async (id) => {
-        const confirmDelete = window.confirm(
-            "Are you sure you want to delete this asset?"
-        );
+        const ok = window.confirm("Delete this asset?");
 
-        if (!confirmDelete) return;
+        if (!ok) return;
 
         try {
             await api.delete(`/assets/${id}`);
 
-            setAssets((prev) =>
-                prev.filter((asset) => asset._id !== id)
-            );
+            setAssets((prev) => prev.filter((asset) => asset._id !== id));
         } catch (error) {
-            console.log(error);
-
-            alert(
-                error.response?.data?.message ||
-                "Failed to delete asset"
-            );
+            alert(error.response?.data?.message || "Failed to delete asset");
         }
     };
 
+    const filteredAssets = useMemo(() => {
+        return assets.filter((asset) => {
+            const matchesSearch = asset.name
+                .toLowerCase()
+                .includes(search.toLowerCase());
+
+            const matchesCategory = category === "" || asset.category === category;
+
+            return matchesSearch && matchesCategory;
+        });
+    }, [assets, search, category]);
+
+    const totalAssets = assets.length;
+
+    const availableAssets = assets.filter((a) => a.status === "available").length;
+
+    const maintenanceAssets = assets.filter(
+        (a) => a.status === "maintenance",
+    ).length;
+
+    const categories = [...new Set(assets.map((a) => a.category))];
+
     if (loading) {
         return (
-            <div className="p-6">
-                Loading assets...
+            <div className="min-h-screen flex items-center justify-center">
+                <div className="text-xl font-semibold">Loading Assets...</div>
             </div>
         );
     }
 
     return (
-        <div className="p-6">
-            <div className="flex justify-between items-center mb-6">
-                <h1 className="text-3xl font-bold">
-                    Manage Assets
-                </h1>
+        <div className="min-h-screen bg-slate-100 p-6">
+            <div className="max-w-7xl mx-auto">
+                {/* Header */}
 
-                <Link
-                    to="/admin/assets/add"
-                    className="bg-black text-white px-4 py-2 rounded"
-                >
-                    Add Asset
-                </Link>
-            </div>
+                <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
+                    <div>
+                        <h1 className="text-4xl font-bold">Asset Management</h1>
 
-            {assets.length === 0 ? (
-                <div className="bg-white p-6 rounded shadow">
-                    No assets found.
+                        <p className="text-slate-500 mt-2">
+                            Manage inventory, categories, QR codes and availability.
+                        </p>
+                    </div>
+
+                    <Link
+                        to="/admin/assets/add"
+                        className="bg-slate-900 text-white px-5 py-3 rounded-xl font-medium hover:bg-slate-800"
+                    >
+                        + Add Asset
+                    </Link>
                 </div>
-            ) : (
-                <div className="overflow-x-auto bg-white rounded shadow">
-                    <table className="w-full">
-                        <thead>
-                            <tr className="border-b bg-gray-100">
-                                <th className="p-3 text-left">
-                                    Image
-                                </th>
 
-                                <th className="p-3 text-left">
-                                    Name
-                                </th>
+                {/* Stats */}
 
-                                <th className="p-3 text-left">
-                                    Category
-                                </th>
+                <div className="grid md:grid-cols-3 gap-5 mb-8">
+                    <div className="bg-white rounded-2xl shadow p-6">
+                        <h3 className="text-slate-500">Total Assets</h3>
 
-                                <th className="p-3 text-left">
-                                    Total
-                                </th>
+                        <p className="text-4xl font-bold mt-2">{totalAssets}</p>
+                    </div>
 
-                                <th className="p-3 text-left">
-                                    Available
-                                </th>
+                    <div className="bg-white rounded-2xl shadow p-6">
+                        <h3 className="text-slate-500">Available</h3>
 
-                                <th className="p-3 text-left">
-                                    Status
-                                </th>
+                        <p className="text-4xl font-bold mt-2 text-green-600">
+                            {availableAssets}
+                        </p>
+                    </div>
 
-                                <th className="p-3 text-left">
-                                    Actions
-                                </th>
-                                <th>QR</th>
-                            </tr>
-                        </thead>
+                    <div className="bg-white rounded-2xl shadow p-6">
+                        <h3 className="text-slate-500">Maintenance</h3>
 
-                        <tbody>
-                            {assets.map((asset) => (
-                                <tr
-                                    key={asset._id}
-                                    className="border-b"
-                                >
-                                    <td className="p-3">
-                                        {asset.image ? (
-                                            <img
-                                                src={`http://localhost:5000${asset.image}`}
-                                                alt={
-                                                    asset.name
-                                                }
-                                                className="w-16 h-16 object-cover rounded"
-                                            />
-                                        ) : (
-                                            <div className="w-16 h-16 bg-gray-200 rounded flex items-center justify-center text-xs">
-                                                No Image
-                                            </div>
-                                        )}
-                                    </td>
+                        <p className="text-4xl font-bold mt-2 text-yellow-600">
+                            {maintenanceAssets}
+                        </p>
+                    </div>
+                </div>
 
-                                    <td className="p-3">
-                                        {asset.name}
-                                    </td>
+                {/* Filters */}
 
-                                    <td className="p-3">
-                                        {
-                                            asset.category
-                                        }
-                                    </td>
+                <div className="bg-white rounded-2xl shadow p-5 mb-6">
+                    <div className="grid md:grid-cols-2 gap-4">
+                        <input
+                            type="text"
+                            placeholder="Search assets..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="border border-slate-300 rounded-xl px-4 py-3"
+                        />
 
-                                    <td className="p-3">
-                                        {
-                                            asset.totalQuantity
-                                        }
-                                    </td>
+                        <select
+                            value={category}
+                            onChange={(e) => setCategory(e.target.value)}
+                            className="border border-slate-300 rounded-xl px-4 py-3"
+                        >
+                            <option value="">All Categories</option>
 
-                                    <td className="p-3">
-                                        {
-                                            asset.availableQuantity
-                                        }
-                                    </td>
-
-                                    <td className="p-3">
-                                        <span
-                                            className={`px-2 py-1 rounded text-sm ${asset.status ===
-                                                "available"
-                                                ? "bg-green-100"
-                                                : asset.status ===
-                                                    "maintenance"
-                                                    ? "bg-yellow-100"
-                                                    : "bg-red-100"
-                                                }`}
-                                        >
-                                            {
-                                                asset.status
-                                            }
-                                        </span>
-                                    </td>
-
-                                    <td className="p-3">
-                                        <div className="flex gap-2">
-                                            <Link
-                                                to={`/admin/assets/edit/${asset._id}`}
-                                                className="bg-blue-500 text-white px-3 py-1 rounded"
-                                            >
-                                                Edit
-                                            </Link>
-
-                                            <button
-                                                onClick={() =>
-                                                    deleteAsset(
-                                                        asset._id
-                                                    )
-                                                }
-                                                className="bg-red-500 text-white px-3 py-1 rounded"
-                                            >
-                                                Delete
-                                            </button>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        {asset.qrCode && (
-                                            <div className="flex items-center gap-2">
-                                                <img
-                                                    src={asset.qrCode}
-                                                    alt="QR"
-                                                    className="w-20"
-                                                />
-                                                <a
-                                                    href={asset.qrCode}
-                                                    download={`${asset.name}.png`}
-                                                    className="bg-green-600 text-white px-2 py-1 rounded"
-                                                >
-                                                    QR
-                                                </a></div>
-                                        )}
-                                    </td>
-                                </tr>
+                            {categories.map((c) => (
+                                <option key={c} value={c}>
+                                    {c}
+                                </option>
                             ))}
-                        </tbody>
-                    </table>
+                        </select>
+                    </div>
                 </div>
-            )}
+
+                {/* Table */}
+
+                <div className="bg-white rounded-2xl shadow overflow-hidden">
+                    <div className="overflow-x-auto">
+                        <table className="w-full">
+                            <thead className="bg-slate-50">
+                                <tr>
+                                    <th className="p-4 text-left">Asset</th>
+
+                                    <th className="p-4 text-left">Category</th>
+
+                                    <th className="p-4 text-left">Quantity</th>
+
+                                    <th className="p-4 text-left">Status</th>
+
+                                    <th className="p-4 text-left">QR</th>
+
+                                    <th className="p-4 text-left">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {filteredAssets.map((asset) => (
+                                    <tr key={asset._id} className="border-t hover:bg-slate-50">
+                                        <td className="p-4">
+                                            <div className="flex items-center gap-4">
+                                                {asset.image ? (
+                                                    <img
+                                                        src={`http://localhost:5000${asset.image}`}
+                                                        alt={asset.name}
+                                                        className="w-14 h-14 rounded-xl object-cover"
+                                                    />
+                                                ) : (
+                                                    <div className="w-14 h-14 rounded-xl bg-slate-200" />
+                                                )}
+
+                                                <div>
+                                                    <p className="font-semibold">{asset.name}</p>
+
+                                                    <p className="text-sm text-slate-500">
+                                                        Available: {asset.availableQuantity}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td className="p-4">{asset.category}</td>
+
+                                        <td className="p-4">
+                                            {asset.availableQuantity}/{asset.totalQuantity}
+                                        </td>
+
+                                        <td className="p-4">
+                                            <span
+                                                className={`px-3 py-1 rounded-full text-sm font-medium ${asset.status === "available"
+                                                        ? "bg-green-100 text-green-700"
+                                                        : asset.status === "maintenance"
+                                                            ? "bg-yellow-100 text-yellow-700"
+                                                            : "bg-red-100 text-red-700"
+                                                    }`}
+                                            >
+                                                {asset.status}
+                                            </span>
+                                        </td>
+
+                                        <td className="p-4">
+                                            {asset.qrCode && (
+                                                <button
+                                                    onClick={() => setSelectedQR(asset)}
+                                                    className="bg-slate-900 text-white px-3 py-2 rounded-lg"
+                                                >
+                                                    View
+                                                </button>
+                                            )}
+                                        </td>
+
+                                        <td className="p-4">
+                                            <div className="flex gap-2">
+                                                <Link
+                                                    to={`/admin/assets/edit/${asset._id}`}
+                                                    className="bg-blue-600 text-white px-3 py-2 rounded-lg"
+                                                >
+                                                    Edit
+                                                </Link>
+
+                                                <button
+                                                    onClick={() => deleteAsset(asset._id)}
+                                                    className="bg-red-600 text-white px-3 py-2 rounded-lg"
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {/* QR Modal */}
+
+                {selectedQR && (
+                    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                        <div className="bg-white rounded-2xl p-8 max-w-md w-full">
+                            <h2 className="text-2xl font-bold mb-4">{selectedQR.name}</h2>
+
+                            <img src={selectedQR.qrCode} alt="QR" className="mx-auto w-64" />
+
+                            <div className="flex justify-between mt-6">
+                                <a
+                                    href={selectedQR.qrCode}
+                                    download={`${selectedQR.name}.png`}
+                                    className="bg-green-600 text-white px-4 py-2 rounded-lg"
+                                >
+                                    Download
+                                </a>
+
+                                <button
+                                    onClick={() => setSelectedQR(null)}
+                                    className="bg-slate-900 text-white px-4 py-2 rounded-lg"
+                                >
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
         </div>
     );
 };

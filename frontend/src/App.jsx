@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import { AuthContext } from "./context/AuthContext";
 
+import AppLayout from "./layouts/AppLayout";
+
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AdminRoute from "./routes/AdminRoute";
 
@@ -39,6 +41,7 @@ function App() {
     }
 
     return (
+        <AppLayout user={user}>
         <BrowserRouter>
             <Routes>
                 {/* PUBLIC */}
@@ -56,6 +59,14 @@ function App() {
                     path="/"
                     element={
                         <Home />
+                    }
+                />
+                <Route
+                    path="/dashboard"
+                    element={
+                        <ProtectedRoute user={user}>
+                            <Dashboard />
+                        </ProtectedRoute>
                     }
                 />
 
@@ -178,6 +189,7 @@ function App() {
                 />
             </Routes>
         </BrowserRouter>
+        </AppLayout>
     );
 }
 
