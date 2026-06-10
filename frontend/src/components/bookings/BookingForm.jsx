@@ -1,6 +1,7 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
+
 
 const BookingForm = ({ assetId, assetName, availableQuantity }) => {
     const [quantity, setQuantity] = useState(1);
@@ -17,6 +18,7 @@ const BookingForm = ({ assetId, assetName, availableQuantity }) => {
 
     const [error, setError] = useState("");
 
+    const navigate = useNavigate();
     const submitHandler = async (e) => {
         e.preventDefault();
 
@@ -44,6 +46,9 @@ const BookingForm = ({ assetId, assetName, availableQuantity }) => {
             setStartDate("");
 
             setEndDate("");
+            setTimeout(() => {
+                navigate("/my-bookings");
+            }, 1000);
         } catch (err) {
             setError(err.response?.data?.message || "Failed to submit booking.");
         } finally {
