@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
+import { ArrowRight } from "lucide-react";
 import api from "../../api/axios";
 
 import AssetUsageChart from "../../components/charts/AssetUsageChart";
@@ -86,41 +86,95 @@ const AdminDashboard = () => {
             {/* Quick Actions */}
 
             <div className="grid md:grid-cols-4 gap-4 mb-8">
+
                 <Link
                     to="/admin/assets"
-                    className="bg-white rounded-2xl shadow p-5 hover:shadow-lg transition"
+                    className="group bg-white rounded-2xl shadow p-5 hover:shadow-xl hover:-translate-y-1 transition-all"
                 >
-                    <h3 className="font-semibold text-lg">Assets</h3>
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <h3 className="font-semibold text-lg">
+                                Assets
+                            </h3>
 
-                    <p className="text-slate-500 mt-1">Manage inventory</p>
+                            <p className="text-slate-500 mt-1">
+                                Manage inventory
+                            </p>
+                        </div>
+
+                        <ArrowRight
+                            size={20}
+                            className="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all"
+                        />
+                    </div>
                 </Link>
 
                 <Link
                     to="/admin/bookings"
-                    className="bg-white rounded-2xl shadow p-5 hover:shadow-lg transition"
+                    className="group bg-white rounded-2xl shadow p-5 hover:shadow-xl hover:-translate-y-1 transition-all"
                 >
-                    <h3 className="font-semibold text-lg">Requests</h3>
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <h3 className="font-semibold text-lg">
+                                Requests
+                            </h3>
 
-                    <p className="text-slate-500 mt-1">Review bookings</p>
+                            <p className="text-slate-500 mt-1">
+                                Review bookings
+                            </p>
+                        </div>
+
+                        <ArrowRight
+                            size={20}
+                            className="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all"
+                        />
+                    </div>
                 </Link>
 
                 <Link
                     to="/admin/allocations"
-                    className="bg-white rounded-2xl shadow p-5 hover:shadow-lg transition"
+                    className="group bg-white rounded-2xl shadow p-5 hover:shadow-xl hover:-translate-y-1 transition-all"
                 >
-                    <h3 className="font-semibold text-lg">Allocations</h3>
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <h3 className="font-semibold text-lg">
+                                Allocations
+                            </h3>
 
-                    <p className="text-slate-500 mt-1">Issue & Return</p>
+                            <p className="text-slate-500 mt-1">
+                                Issue & Return
+                            </p>
+                        </div>
+
+                        <ArrowRight
+                            size={20}
+                            className="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all"
+                        />
+                    </div>
                 </Link>
 
                 <Link
                     to="/admin/scan"
-                    className="bg-white rounded-2xl shadow p-5 hover:shadow-lg transition"
+                    className="group bg-white rounded-2xl shadow p-5 hover:shadow-xl hover:-translate-y-1 transition-all"
                 >
-                    <h3 className="font-semibold text-lg">QR Scanner</h3>
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <h3 className="font-semibold text-lg">
+                                QR Scanner
+                            </h3>
 
-                    <p className="text-slate-500 mt-1">Scan assets</p>
+                            <p className="text-slate-500 mt-1">
+                                Scan assets
+                            </p>
+                        </div>
+
+                        <ArrowRight
+                            size={20}
+                            className="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all"
+                        />
+                    </div>
                 </Link>
+
             </div>
 
             {/* Stats */}

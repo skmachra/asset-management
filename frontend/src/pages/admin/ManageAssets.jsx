@@ -177,7 +177,7 @@ const ManageAssets = () => {
                                             <div className="flex items-center gap-4">
                                                 {asset.image ? (
                                                     <img
-                                                        src={`http://localhost:5000${asset.image}`}
+                                                        src={`${import.meta.env.VITE_API_URL}${asset.image}`}
                                                         alt={asset.name}
                                                         className="w-14 h-14 rounded-xl object-cover"
                                                     />

@@ -101,7 +101,7 @@ const Assets = () => {
 
                                     {asset.image ? (
                                         <img
-                                            src={`http://localhost:5000${asset.image}`}
+                                            src={`${import.meta.env.VITE_API_URL}${asset.image}`}
                                             alt={asset.name}
                                             className="h-52 w-full object-cover group-hover:scale-105 transition duration-300"
                                         />

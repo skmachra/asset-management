@@ -58,7 +58,7 @@ const AssetDetails = () => {
                         <div>
                             {asset.image ? (
                                 <img
-                                    src={`http://localhost:5000${asset.image}`}
+                                    src={`${import.meta.env.VITE_API_URL}${asset.image}`}
                                     alt={asset.name}
                                     className="h-full w-full object-cover min-h-112.5"
                                 />

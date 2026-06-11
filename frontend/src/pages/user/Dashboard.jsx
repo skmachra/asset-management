@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import api from "../../api/axios";
 
 const Dashboard = () => {
@@ -94,38 +95,76 @@ const Dashboard = () => {
                 {/* Quick Actions */}
 
                 <div className="grid md:grid-cols-3 gap-5 mb-8">
+
                     <Link
                         to="/assets"
-                        className="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition"
+                        className="group bg-white rounded-2xl shadow p-6 hover:shadow-xl hover:-translate-y-1 transition-all"
                     >
-                        <h3 className="text-xl font-semibold">Browse Assets</h3>
+                        <div className="flex justify-between items-start">
+                            <div>
+                                <h3 className="text-xl font-semibold">
+                                    Browse Assets
+                                </h3>
 
-                        <p className="text-slate-500 mt-2">
-                            Explore available inventory and submit booking requests.
-                        </p>
+                                <p className="text-slate-500 mt-2">
+                                    Explore available inventory and submit booking requests.
+                                </p>
+                            </div>
+
+                            <ArrowRight
+                                className="group-hover:translate-x-1 transition"
+                            />
+                        </div>
+
+
                     </Link>
 
                     <Link
                         to="/my-bookings"
-                        className="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition"
+                        className="group bg-white rounded-2xl shadow p-6 hover:shadow-xl hover:-translate-y-1 transition-all"
                     >
-                        <h3 className="text-xl font-semibold">My Requests</h3>
+                        <div className="flex justify-between items-start">
+                            <div>
+                                <h3 className="text-xl font-semibold">
+                                    My Requests
+                                </h3>
 
-                        <p className="text-slate-500 mt-2">
-                            Track approvals, rejections and active requests.
-                        </p>
+                                <p className="text-slate-500 mt-2">
+                                    Track approvals, rejections and active requests.
+                                </p>
+                            </div>
+
+                            <ArrowRight
+                                className="group-hover:translate-x-1 transition"
+                            />
+                        </div>
+
+
                     </Link>
 
                     <Link
                         to="/history"
-                        className="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition"
+                        className="group bg-white rounded-2xl shadow p-6 hover:shadow-xl hover:-translate-y-1 transition-all"
                     >
-                        <h3 className="text-xl font-semibold">Borrowing History</h3>
+                        <div className="flex justify-between items-start">
+                            <div>
+                                <h3 className="text-xl font-semibold">
+                                    Borrowing History
+                                </h3>
 
-                        <p className="text-slate-500 mt-2">
-                            Review previously borrowed assets and returns.
-                        </p>
+                                <p className="text-slate-500 mt-2">
+                                    Review previously borrowed assets and returns.
+                                </p>
+                            </div>
+
+                            <ArrowRight
+                                className="group-hover:translate-x-1 transition"
+                            />
+                        </div>
+
+
                     </Link>
+
                 </div>
 
                 {/* Recent Requests */}
@@ -158,14 +197,14 @@ const Dashboard = () => {
 
                                     <span
                                         className={`px-4 py-2 rounded-full text-sm font-medium w-fit ${booking.status === "pending"
-                                                ? "bg-yellow-100 text-yellow-700"
-                                                : booking.status === "approved"
-                                                    ? "bg-green-100 text-green-700"
-                                                    : booking.status === "issued"
-                                                        ? "bg-blue-100 text-blue-700"
-                                                        : booking.status === "returned"
-                                                            ? "bg-slate-100 text-slate-700"
-                                                            : "bg-red-100 text-red-700"
+                                            ? "bg-yellow-100 text-yellow-700"
+                                            : booking.status === "approved"
+                                                ? "bg-green-100 text-green-700"
+                                                : booking.status === "issued"
+                                                    ? "bg-blue-100 text-blue-700"
+                                                    : booking.status === "returned"
+                                                        ? "bg-slate-100 text-slate-700"
+                                                        : "bg-red-100 text-red-700"
                                             }`}
                                     >
                                         {booking.status}

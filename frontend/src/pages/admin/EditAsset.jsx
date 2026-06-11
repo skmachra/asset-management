@@ -48,7 +48,7 @@ const EditAsset = () => {
             });
 
             if (data.image) {
-                setCurrentImage(`http://localhost:5000${data.image}`);
+                setCurrentImage(`${import.meta.env.VITE_API_URL}${data.image}`);
             }
         } catch (err) {
             setError("Failed to load asset");

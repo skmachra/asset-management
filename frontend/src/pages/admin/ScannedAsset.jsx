@@ -91,7 +91,7 @@ const ScannedAsset = () => {
                         <div className="p-8 border-r">
                             {asset.image ? (
                                 <img
-                                    src={`http://localhost:5000${asset.image}`}
+                                    src={`${import.meta.env.VITE_API_URL}${asset.image}`}
                                     alt={asset.name}
                                     className="w-full h-100 object-cover rounded-2xl"
                                 />
