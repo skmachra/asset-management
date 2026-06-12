@@ -14,7 +14,15 @@ const app = express();
 // Start the overdue booking cron job
 markOverdue();
 
-app.use(cors());
+app.use(
+    cors({
+        origin: [
+            "http://localhost:5173",
+            "https://asset-management-sandy.vercel.app",
+        ],
+        credentials: true,
+    })
+);
 
 app.use(express.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
