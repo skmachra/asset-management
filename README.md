@@ -1,3 +1,62 @@
+# Submission Deliverables
+
+## Deliverable 1: Working Application
+
+### Live Application
+
+* Frontend: [https://asset-management-sandy.vercel.app/](https://asset-management-sandy.vercel.app/)
+* Backend API: [https://asset-management-ausk.onrender.com/](https://asset-management-ausk.onrender.com/)
+
+The deployed application demonstrates all required functionality including authentication, inventory management, asset booking, approval workflows, issue/return management, analytics dashboard, QR-based asset operations, and Dockerized development support.
+
+---
+
+## Deliverable 2: Design Document
+
+### Design Document PDF
+
+* [DESIGN_DOCUMENT.pdf](DESIGN_DOCUMENT.pdf)
+
+The design document includes:
+
+* Problem Understanding
+* System Architecture
+* Database Schema
+* Entity Relationship Diagram (ERD)
+* API Overview
+* Design Decisions
+
+---
+
+## Deliverable 3: Public GitHub Repository
+
+This repository contains:
+
+* Source Code
+* Configuration Files
+* Database Scripts
+* Documentation
+* Docker Configuration
+
+The project is fully reproducible using the setup instructions provided below.
+
+---
+
+## Deliverable 4: README.md
+
+[README.md](README.md)
+
+
+---
+
+## Deliverable 5: Demonstration Video
+
+### Demo Video
+
+* Google Drive: [Demo Video](https://drive.google.com/file/d/17G1NyQox5Y5C10pvo3xVBYDU3rIO4CNx/view?usp=sharing)
+
+
+
 # Smart Asset Management and Resource Allocation Platform
 
 A full-stack Asset Management and Resource Allocation Platform designed to streamline inventory tracking, asset booking, approval workflows, resource allocation, utilization monitoring, and operational analytics.
